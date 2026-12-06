@@ -47,7 +47,7 @@ spec:
             - name: SPEEDTEST_SCHEDULE
               value: "*/10 * * * *"
             - name: APP_URL
-              value: "http://localhost"
+              value: "https://speedtest.clarehill.uk"
             - name: APP_KEY
               valueFrom:
                 secretKeyRef:
