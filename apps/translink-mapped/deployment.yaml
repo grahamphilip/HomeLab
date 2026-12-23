@@ -25,6 +25,16 @@ spec:
           env:
             - name: PORT
               value: "3001"
+            - name: TRANSLINK_API_BASE
+              valueFrom:
+                secretKeyRef:
+                  name: translink-mapped-secret
+                  key: TRANSLINK_API_BASE
+            - name: TRANSLINK_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: translink-mapped-secret
+                  key: TRANSLINK_API_TOKEN
           readinessProbe:
             httpGet:
               path: /
