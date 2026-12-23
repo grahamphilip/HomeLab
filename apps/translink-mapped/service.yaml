@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: translink-mapped
+  namespace: translink-mapped
+  labels:
+    app: translink-mapped
+spec:
+  type: ClusterIP
+  selector:
+    app: translink-mapped
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3001
+      targetPort: http

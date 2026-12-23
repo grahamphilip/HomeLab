@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: translink-mapped
+  namespace: translink-mapped
+  labels:
+    app: translink-mapped
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: translink-mapped
+  template:
+    metadata:
+      labels:
+        app: translink-mapped
+    spec:
+      containers:
+        - name: translink-mapped
+          image: localhost:5000/trainradar-ni:v1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3001
+          env:
+            - name: PORT
+              value: "3001"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
