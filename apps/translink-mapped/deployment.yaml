@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: translink-mapped
-          image: localhost:5000/trainradar-ni:v1.0.0
+          image: localhost:5000/translinkv2
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
