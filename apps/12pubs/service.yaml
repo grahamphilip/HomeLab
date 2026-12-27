@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: 12pubs
+  namespace: 12pubs
+  labels:
+    app: 12pubs
+spec:
+  type: ClusterIP
+  selector:
+    app: 12pubs
+  ports:
+    - name: http
+      protocol: TCP
+      port: 3002
+      targetPort: http

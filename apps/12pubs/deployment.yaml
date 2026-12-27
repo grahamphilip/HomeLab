@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: 12pubs
+  namespace: 12pubs
+  labels:
+    app: 12pubs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: 12pubs
+  template:
+    metadata:
+      labels:
+        app: 12pubs
+    spec:
+      containers:
+        - name: 12pubs
+          image: localhost:5000/12pubs:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 3002
+          env:
+            - name: PORT
+              value: "3002"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
