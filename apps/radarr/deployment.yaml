@@ -41,7 +41,7 @@ spec:
             path: /home/philip/jellyfin/radarr_config_k8s
         - name: movies-storage
           hostPath:
-            path: /home/philip/jellyfin/movies
+            path: /storage/jellyfin/movies
         - name: downloads-storage
           hostPath:
-            path: /home/philip/jellyfin/downloads
+            path: /storage/jellyfin/downloads

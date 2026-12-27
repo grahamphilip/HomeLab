@@ -78,4 +78,4 @@ spec:
             path: /home/philip/jellyfin/qbittorrent_config_k8s
         - name: media-downloads
           hostPath:
-            path: /home/philip/jellyfin/downloads
+            path: /storage/jellyfin/downloads

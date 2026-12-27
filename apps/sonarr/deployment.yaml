@@ -41,7 +41,7 @@ spec:
             path: /home/philip/jellyfin/sonarr_config_k8s
         - name: shows-storage
           hostPath:
-            path: /home/philip/jellyfin/shows
+            path: /storage/jellyfin/shows
         - name: downloads-storage
           hostPath:
-            path: /home/philip/jellyfin/downloads
+            path: /storage/jellyfin/downloads

@@ -33,10 +33,10 @@ spec:
             claimName: jellyfin-config
         - name: downloads
           hostPath:
-            path: /home/philip/jellyfin/downloads
+            path: /storage/jellyfin/downloads
         - name: shows
           hostPath:
-            path: /home/philip/jellyfin/shows
+            path: /storage/jellyfin/shows
         - name: movies
           hostPath:
-            path: /home/philip/jellyfin/movies
+            path: /storage/jellyfin/movies
