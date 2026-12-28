@@ -17,6 +17,7 @@ spec:
       labels:
         app: trilium
     spec:
+      enableServiceLinks: false
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
@@ -32,6 +33,8 @@ spec:
           env:
             - name: TRILIUM_DATA_DIR
               value: /storage/trilium
+            - name: TRILIUM_PORT
+              value: "3003"
           volumeMounts:
             - name: data
               mountPath: /storage/trilium
