@@ -6,7 +6,7 @@ metadata:
 spec:
   generators:
     - git:
-        repoURL: https://github.com/FelipeC0ding/HomeLab.git
+        repoURL: https://github.com/grahamphilip/HomeLab.git
         revision: main
         directories:
           - path: apps/*
@@ -17,7 +17,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/FelipeC0ding/HomeLab.git
+        repoURL: https://github.com/grahamphilip/HomeLab.git
         targetRevision: main
         path: '{{path}}'
         directory:
